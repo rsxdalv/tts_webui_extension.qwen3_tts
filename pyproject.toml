@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tts_webui_extension.qwen3_tts"
-version = "0.0.1"
+version = "0.0.2"
 description = "A template extension for TTS Generation WebUI"
 readme = "README.md"
 authors = [
@@ -17,8 +17,8 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 dependencies = [
-    # Add your dependencies here
-    # "torch",
+    "qwen-tts",
+    "gradio<6",
 ]
 urls = { "Homepage" = "https://github.com/rsxdalv/tts_webui_extension.qwen3_tts" }
 
