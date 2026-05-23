@@ -3,11 +3,25 @@ from tts_webui.utils.manage_model_state import manage_model_state
 MODEL_NAME = "Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice"
 
 
+def get_device():
+    import torch
+
+    if torch.cuda.is_available():
+        return "cuda"
+    elif torch.backends.mps.is_available():
+        return "mps"
+    else:
+        return "cpu"
+
+
 @manage_model_state("qwen3_tts")
 def get_model(repo: str = MODEL_NAME):
     from qwen_tts import Qwen3TTSModel
 
-    return Qwen3TTSModel.from_pretrained(repo)
+    device = get_device()
+    model = Qwen3TTSModel.from_pretrained(repo)
+    model.to(device)
+    return model
 
 
 def tts(model_name: str, text: str, voice: str = None, speed: float = 1.0, **kwargs):

@@ -45,12 +45,12 @@ def qwen3_tts_ui():
 
 
 def tts_wrapper(text: str, voice: str, language: str, speed: float):
-    from .api import tts as api_tts
+    from .api import tts
 
     if not text:
         return None
 
-    result = api_tts(
+    result = tts(
         model_name="Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice",
         text=text,
         voice=voice,
