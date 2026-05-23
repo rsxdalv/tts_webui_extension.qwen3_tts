@@ -19,9 +19,7 @@ def get_model(repo: str = MODEL_NAME):
     from qwen_tts import Qwen3TTSModel
 
     device = get_device()
-    model = Qwen3TTSModel.from_pretrained(repo)
-    model.to(device)
-    return model
+    return Qwen3TTSModel.from_pretrained(repo, device_map=device)
 
 
 def tts(model_name: str, text: str, voice: str = None, speed: float = 1.0, **kwargs):
